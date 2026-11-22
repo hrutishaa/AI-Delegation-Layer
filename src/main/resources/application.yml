@@ -1,0 +1,34 @@
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+
+spring:
+  application:
+    name: ai-delegation-layer
+  jackson:
+    serialization:
+      indent-output: true
+
+delegation:
+  playbooks:
+    classpath-location: playbooks
+  audit:
+    directory: ${AUDIT_DIR:./data/audit}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+info:
+  app:
+    name: AI Delegation Layer
+    description: One agent runtime, one playbook per job.

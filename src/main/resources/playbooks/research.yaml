@@ -1,0 +1,48 @@
+id: research
+name: Research Brief
+taskType: research
+version: "1.0"
+goal: Answer the question from the local knowledge base and cite every passage used.
+toolsAllowed:
+  - knowledge.search
+  - knowledge.cite
+  - brief.compose
+inputs:
+  - name: question
+    required: true
+    description: Question the brief should answer.
+steps:
+  - id: retrieve
+    instruction: Search the knowledge base for passages that answer the question.
+    tool: knowledge.search
+    required: true
+    args:
+      query: "{{input.question}}"
+      limit: 3
+  - id: cite
+    instruction: Turn the retrieved passages into source citations.
+    tool: knowledge.cite
+    required: true
+    args:
+      passages: "{{steps.retrieve.passages}}"
+  - id: compose
+    instruction: Write a short brief that answers the question using only those citations.
+    tool: brief.compose
+    required: true
+    args:
+      question: "{{input.question}}"
+      citations: "{{steps.cite.citations}}"
+stopConditions:
+  - type: max_steps
+    maxSteps: 5
+    action: halt
+  - type: empty_result
+    path: steps.retrieve.passages
+    action: halt
+  - type: signal
+    signal: brief.composed
+    action: complete
+  - type: tool_error
+    action: halt
+  - type: tool_denied
+    action: halt

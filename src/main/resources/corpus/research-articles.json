@@ -1,0 +1,32 @@
+[
+  {
+    "id": "art-stop",
+    "title": "How a playbook stops a run",
+    "source": "delegation-handbook",
+    "text": "A playbook tells the runtime when to stop a run. Stop conditions cover a step budget, a goal signal, an empty result, a tool error, and a denied tool. The agent checks them before it starts another step, so a later step never runs once the goal is met or the budget is spent."
+  },
+  {
+    "id": "art-allow",
+    "title": "The tool allowlist",
+    "source": "delegation-handbook",
+    "text": "Each playbook names the only tools that job may call. The registry can hold more tools than the playbook allows. A decision that names something outside the allowlist is denied and the tool is not invoked. The denial is written to the audit log."
+  },
+  {
+    "id": "art-audit",
+    "title": "Audit log of decisions",
+    "source": "delegation-handbook",
+    "text": "Every run keeps an audit log. The log records the playbook that was loaded, the tool selected for each step, the arguments and the result, any denial, and the stop condition that ended the run."
+  },
+  {
+    "id": "art-one-runtime",
+    "title": "One runtime, many playbooks",
+    "source": "delegation-handbook",
+    "text": "The delegation layer has a single agent runtime. Research, coding, and support triage are not separate agents. They are playbooks: a goal, an allowlist, ordered steps, and stop conditions loaded for that task type."
+  },
+  {
+    "id": "art-triage",
+    "title": "Support triage escalation",
+    "source": "support-notes",
+    "text": "Support triage classifies a ticket first. A critical outage emits an escalation signal and the playbook stops before a customer reply is drafted. Billing and how-to tickets continue to a draft reply."
+  }
+]

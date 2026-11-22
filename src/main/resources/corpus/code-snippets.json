@@ -1,0 +1,23 @@
+[
+  {
+    "id": "spring-log-service",
+    "title": "Spring service logging",
+    "language": "java",
+    "tags": ["spring", "service", "logging", "java"],
+    "body": "@Service\npublic class ReportService {\n    public String report(String id) {\n        System.out.println(\"report \" + id);\n        return id;\n    }\n}\n"
+  },
+  {
+    "id": "allowlist-guard",
+    "title": "Allowlist check before invoke",
+    "language": "java",
+    "tags": ["allowlist", "tool", "guard", "java"],
+    "body": "public void check(Playbook playbook, String toolName) {\n    if (!playbook.allows(toolName)) {\n        throw new ToolNotAllowedException(toolName);\n    }\n}\n"
+  },
+  {
+    "id": "junit-playbook-load",
+    "title": "JUnit playbook load test",
+    "language": "java",
+    "tags": ["junit", "test", "playbook"],
+    "body": "class PlaybookLoadTest {\n    @Test\n    void loadsResearchPlaybook() {\n        Playbook playbook = loader.load(stream, \"research.yaml\");\n        assertEquals(\"research\", playbook.id());\n    }\n}\n"
+  }
+]

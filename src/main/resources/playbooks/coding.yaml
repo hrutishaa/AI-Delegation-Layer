@@ -1,0 +1,40 @@
+id: coding
+name: Coding Assistant
+taskType: coding
+version: "1.0"
+goal: Find a relevant snippet in the local catalog and review it before handing it back.
+toolsAllowed:
+  - code.lookup
+  - code.review
+inputs:
+  - name: task
+    required: true
+    description: What the coding task needs.
+steps:
+  - id: lookup
+    instruction: Look up catalog snippets that match the coding task.
+    tool: code.lookup
+    required: true
+    args:
+      query: "{{input.task}}"
+      limit: 2
+  - id: review
+    instruction: Review the snippets and record concrete notes.
+    tool: code.review
+    required: true
+    args:
+      snippets: "{{steps.lookup.snippets}}"
+stopConditions:
+  - type: max_steps
+    maxSteps: 4
+    action: halt
+  - type: empty_result
+    path: steps.lookup.snippets
+    action: halt
+  - type: signal
+    signal: review.completed
+    action: complete
+  - type: tool_error
+    action: halt
+  - type: tool_denied
+    action: halt

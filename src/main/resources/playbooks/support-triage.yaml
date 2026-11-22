@@ -1,0 +1,42 @@
+id: support-triage
+name: Support Triage
+taskType: support
+version: "1.0"
+goal: Classify a support ticket and draft a reply, unless the ticket has to be escalated.
+toolsAllowed:
+  - ticket.classify
+  - ticket.draft_reply
+inputs:
+  - name: ticket
+    required: true
+    description: The customer ticket text.
+steps:
+  - id: classify
+    instruction: Classify the ticket into a queue, priority, and category.
+    tool: ticket.classify
+    required: true
+    args:
+      ticket: "{{input.ticket}}"
+  - id: draft
+    instruction: Draft a reply unless the ticket must be escalated.
+    tool: ticket.draft_reply
+    required: true
+    args:
+      ticket: "{{input.ticket}}"
+      queue: "{{steps.classify.queue}}"
+      priority: "{{steps.classify.priority}}"
+      category: "{{steps.classify.category}}"
+stopConditions:
+  - type: max_steps
+    maxSteps: 3
+    action: halt
+  - type: signal
+    signal: needs.escalation
+    action: halt
+  - type: signal
+    signal: reply.drafted
+    action: complete
+  - type: tool_error
+    action: halt
+  - type: tool_denied
+    action: halt
